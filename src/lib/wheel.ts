@@ -21,3 +21,15 @@ export const START_OFFSET = -90 - SECTOR_ANGLE / 2;
 export const RADII = [0, 44, 88, 132] as const;
 export const BRAND_COLOR = '#185FA5';
 export const EMPTY_STROKE = '#E5E7EB';
+
+export const RING_COLORS = [
+  '#0D3B6E',
+  '#185FA5',
+  '#4A90D9',
+] as const;
+
+export const RING_LABELS = [
+  'Делаю сам',
+  'Управляю процессом',
+  'Задаю направление',
+] as const;

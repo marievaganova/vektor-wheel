@@ -1,9 +1,9 @@
 import { modules } from '@/lib/data';
 import {
-  BRAND_COLOR,
   EMPTY_STROKE,
   N,
   RADII,
+  RING_COLORS,
   SECTOR_ANGLE,
   START_OFFSET,
   arcPath,
@@ -32,7 +32,7 @@ export default function WheelSVG({ wheelData, size = 400, showLabels = true }: P
         <path
           key={`s-${i}-${ring}`}
           d={d}
-          fill={filled ? BRAND_COLOR : 'transparent'}
+          fill={filled ? RING_COLORS[ring] : 'transparent'}
           stroke={filled ? 'white' : EMPTY_STROKE}
           strokeWidth={filled ? 1.5 : 1}
           strokeLinejoin="round"

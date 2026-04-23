@@ -12,6 +12,7 @@ import LeadForm from "./LeadForm";
 import PatternBadge from "./PatternBadge";
 import ShareButtons from "./ShareButtons";
 import VulnerabilityCard from "./VulnerabilityCard";
+import WheelLegend from "./WheelLegend";
 import WheelSVG from "./WheelSVG";
 
 type Props = {
@@ -46,6 +47,10 @@ export default function ResultView({ response }: Props) {
 
           <div className="mt-8 flex justify-center">
             <WheelSVG wheelData={response.wheel_data} size={360} />
+          </div>
+
+          <div className="mt-6">
+            <WheelLegend />
           </div>
 
           <div className="mt-6">

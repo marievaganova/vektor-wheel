@@ -7,6 +7,8 @@ import {
   EMPTY_STROKE,
   N,
   RADII,
+  RING_COLORS,
+  RING_LABELS,
   SECTOR_ANGLE,
   START_OFFSET,
   arcPath,
@@ -31,7 +33,7 @@ function renderWheel(wheelData: WheelRing[]) {
         <path
           key={`s-${i}-${ring}`}
           d={d}
-          fill={filled ? BRAND_COLOR : "transparent"}
+          fill={filled ? RING_COLORS[ring] : "transparent"}
           stroke={filled ? "white" : EMPTY_STROKE}
           strokeWidth={filled ? 1.5 : 1}
         />,
@@ -122,6 +124,7 @@ export async function GET(req: NextRequest) {
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
             width: 520,
@@ -129,6 +132,33 @@ export async function GET(req: NextRequest) {
           }}
         >
           {renderWheel(row.wheel_data)}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 6,
+              marginTop: 16,
+              fontSize: 15,
+              color: "#6B7280",
+            }}
+          >
+            {RING_LABELS.map((label, i) => (
+              <div
+                key={label}
+                style={{ display: "flex", alignItems: "center", gap: 10 }}
+              >
+                <div
+                  style={{
+                    width: 14,
+                    height: 14,
+                    borderRadius: 3,
+                    background: RING_COLORS[i],
+                  }}
+                />
+                <div>{label}</div>
+              </div>
+            ))}
+          </div>
         </div>
         <div
           style={{
